@@ -1,0 +1,13 @@
+{
+  "name": "nazim-telefy-cloud",
+  "version": "1.0.0",
+  "description": "Nazim Telefy Cloud - Personal Telegram Cloud Drive & File Manager",
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}

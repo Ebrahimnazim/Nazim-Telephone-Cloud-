@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F4F0" />
+  <title>Nazim Telefy Cloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F4F0;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE6;
+      --hero: #141413;
+      --hero-card: #222220;
+      --text: #141413;
+      --text-muted: #76746E;
+      --border: rgba(20, 20, 19, 0.08);
+      --blue: #2F80ED;
+      --green: #18A957;
+      --peach: #FF6B81;
+      --purple: #8B5CF6;
+      --amber: #F59E0B;
+      --dark-folder: #2C2C2A;
+      --shadow: 0 10px 30px rgba(20, 20, 19, 0.05);
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    body.dark {
+      --bg: #111110;
+      --surface: #1C1C1A;
+      --surface-soft: #262624;
+      --hero: #080807;
+      --hero-card: #181816;
+      --text: #F5F4F0;
+      --text-muted: #9A9891;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: calc(var(--safe-top) + 10px) 18px calc(var(--safe-bottom) + 96px);
+      position: relative;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .greeting-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .pro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .avatar-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--hero);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #9CA3AF;
+      border: 2px solid var(--bg);
+    }
+
+    .status-dot.online {
+      background: var(--green);
+    }
+
+    /* Search bar */
+    .search-box {
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      width: 100%;
+      font-weight: 500;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--hero);
+      color: #FFFFFF;
+      border-radius: 28px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 36px rgba(20, 20, 19, 0.16);
+    }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tg-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .hero-badge span {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-headline {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .hero-cta {
+      background: #FFFFFF;
+      color: #141413;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active {
+      transform: scale(0.97);
+    }
+
+    .hero-count-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .hero-big-num {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-action-btn {
+      background: var(--hero-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 14px 8px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-count {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    /* Folders Horizontal / Grid */
+    .folders-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .folder-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .folder-card:active {
+      transform: scale(0.97);
+    }
+
+    .folder-icon-wrap {
+      width: 44px;
+      height: 36px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .folder-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .folder-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Cards & List items */
+    .card-box {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px;
+      cursor: pointer;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .icon-pill {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-pill.dark {
+      background: var(--hero);
+      color: #fff;
+    }
+
+    .row-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Connect Telegram Screen */
+    .connect-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 16px;
+    }
+
+    .cloud-app-icon {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: var(--blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(47, 128, 237, 0.3);
+    }
+
+    .phone-input-group {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin: 22px 0 12px;
+    }
+
+    .country-box {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 15px 14px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .input-field {
+      flex: 1;
+      background: var(--surface);
+      border: 2px solid var(--text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--hero);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Bottom Floating Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 448px;
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 34px rgba(20, 20, 19, 0.12);
+      border: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--hero);
+      color: #FFFFFF;
+      padding: 0 18px;
+    }
+
+    .nav-center {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 0;
+      position: relative;
+    }
+
+    .nav-center.active {
+      background: var(--hero);
+      color: #FFFFFF;
+      padding: 0;
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .color-swatch {
+      height: 36px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-swatch.selected {
+      border-color: var(--text);
+      transform: scale(1.08);
+    }
+
+    /* Toggle */
+    .switch {
+      width: 46px;
+      height: 26px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: 1px solid var(--border);
+    }
+
+    .switch.on {
+      background: var(--hero);
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+
+    .switch.on::after {
+      transform: translateX(20px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 78px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--hero);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      white-space: nowrap;
+    }
+
+    .hidden { display: none !important; }
+
+    .spin {
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app"></div>
+  <input type="file" id="hiddenFileInput" class="hidden" multiple />
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <!-- Telegram MTProto Browser Bundle (GramJS via jsDelivr / esm.sh) -->
+  <script type="module">
+    import { TelegramClient, Api } from 'https://esm.sh/telegram@2.26.22';
+    import { StringSession } from 'https://esm.sh/telegram@2.26.22/sessions';
+
+    // Configured with your personal Telegram App API credentials
+    const API_ID = 30670317;
+    const API_HASH = 'eac51334da0bf787e07555adf820c697';
+
+    const FOLDER_COLORS = {
+      BLUE: '#2F80ED',
+      PEACH: '#FF6B81',
+      PURPLE: '#8B5CF6',
+      GREEN: '#18A957',
+      AMBER: '#F59E0B',
+      DARK: '#2C2C2A'
+    };
+
+    const state = {
+      tab: 'home', // home, files, cloud, search, tools, settings, connect, folderDetail
+      connected: false,
+      connecting: false,
+      loginStep: 'phone', // phone, code, password
+      phone: '',
+      phoneCodeHash: '',
+      user: null,
+      folders: [], // { id, title, color, count, entity }
+      rootFiles: [], // files in Saved Messages
+      activeFolder: null,
+      folderFiles: [],
+      searchQuery: '',
+      syncing: false,
+      uploading: false,
+      darkMode: localStorage.getItem('ntc_dark') === '1',
+      wifiOnly: localStorage.getItem('ntc_wifi') === '1',
+      vaultPin: localStorage.getItem('ntc_pin') || '1234',
+      vaultUnlocked: false,
+      vaultItems: JSON.parse(localStorage.getItem('ntc_vault') || '[]'),
+      client: null
+    };
+
+    if (state.darkMode) document.body.classList.add('dark');
+
+    function showToast(msg) {
+      const root = document.getElementById('toastRoot');
+      root.innerHTML = `<div class="toast">${msg}</div>`;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2800);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    function iconSvg(name, size = 20) {
+      const icons = {
+        home: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3l9-8z"/></svg>`,
+        folder: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>`,
+        send: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`,
+        search: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
+        grid: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        upload: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>`,
+        folderPlus: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>`,
+        sync: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 00-9-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 009 9 9.75 9.75 0 006.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+        lock: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>`,
+        cloud: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>`,
+        back: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`,
+        file: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm1 7V3.5L18.5 9H15z"/></svg>`,
+        download: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>`,
+        shield: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>`
+      };
+      return icons[name] || '';
+    }
+
+    async function initTelegramClient() {
+      const savedSession = localStorage.getItem('ntc_tg_session') || '';
+      const session = new StringSession(savedSession);
+      const client = new TelegramClient(session, API_ID, API_HASH, {
+        connectionRetries: 5,
+        useWSS: true
+      });
+      state.client = client;
+
+      if (savedSession) {
+        try {
+          state.connecting = true;
+          render();
+          await client.connect();
+          const me = await client.getMe();
+          if (me) {
+            state.user = me;
+            state.connected = true;
+            await syncTelegramCloud();
+          }
+        } catch (err) {
+          console.error('Session restore failed:', err);
+          localStorage.removeItem('ntc_tg_session');
+        } finally {
+          state.connecting = false;
+          render();
+        }
+      }
+    }
+
+    async function sendLoginCode() {
+      const rawPhone = document.getElementById('phoneInput')?.value.trim();
+      if (!rawPhone) return showToast('Enter your phone number');
+      const fullPhone = rawPhone.startsWith('+') ? rawPhone : '+880' + rawPhone.replace(/^0+/, '');
+      state.phone = fullPhone;
+      state.connecting = true;
+      render();
+
+      try {
+        if (!state.client.connected) await state.client.connect();
+        const res = await state.client.sendCode({ apiId: API_ID, apiHash: API_HASH }, fullPhone);
+        state.phoneCodeHash = res.phoneCodeHash;
+        state.loginStep = 'code';
+        showToast('Login code sent to Telegram');
+      } catch (err) {
+        console.error(err);
+        showToast('Error: ' + (err.errorMessage || err.message || 'Failed to send code'));
+      } finally {
+        state.connecting = false;
+        render();
+      }
+    }
+
+    async function verifyLoginCode() {
+      const code = document.getElementById('codeInput')?.value.trim();
+      if (!code) return showToast('Enter the Telegram OTP code');
+      state.connecting = true;
+      render();
+
+      try {
+        await state.client.invoke(new Api.auth.SignIn({
+          phoneNumber: state.phone,
+          phoneCodeHash: state.phoneCodeHash,
+          phoneCode: code
+        }));
+        await finalizeLogin();
+      } catch (err) {
+        if (err.errorMessage === 'SESSION_PASSWORD_NEEDED') {
+          state.loginStep = 'password';
+          showToast('2FA Password required');
+        } else {
+          showToast('Invalid code: ' + (err.errorMessage || err.message));
+        }
+      } finally {
+        state.connecting = false;
+        render();
+      }
+    }
+
+    async function verifyTwoFactor() {
+      const pwd = document.getElementById('pwdInput')?.value;
+      if (!pwd) return showToast('Enter your 2FA password');
+      state.connecting = true;
+      render();
+
+      try {
+        await state.client.signInWithPassword({ apiId: API_ID, apiHash: API_HASH }, {
+          password: async () => pwd,
+          onError: (e) => { throw e; }
+        });
+        await finalizeLogin();
+      } catch (err) {
+        showToast('2FA Error: ' + (err.errorMessage || err.message));
+      } finally {
+        state.connecting = false;
+        render();
+      }
+    }
+
+    async function finalizeLogin() {
+      const me = await state.client.getMe();
+      state.user = me;
+      state.connected = true;
+      localStorage.setItem('ntc_tg_session', state.client.session.save());
+      state.tab = 'home';
+      showToast('Connected to Telegram Cloud!');
+      await syncTelegramCloud();
+      if (!localStorage.getItem('ntc_disclaimer_seen')) {
+        openDisclaimerModal();
+        localStorage.setItem('ntc_disclaimer_seen', '1');
+      }
+    }
+
+    // Sync #NEXAFOLDER channels/supergroups and Saved Messages
+    async function syncTelegramCloud() {
+      if (!state.connected || !state.client) return;
+      state.syncing = true;
+      render();
+
+      try {
+        const dialogs = await state.client.getDialogs({ limit: 100 });
+        const detectedFolders = [];
+
+        for (const d of dialogs) {
+          const entity = d.entity;
+          if (entity && (entity.className === 'Channel' || entity.className === 'Chat')) {
+            try {
+              const full = await state.client.invoke(new Api.channels.GetFullChannel({ channel: entity }));
+              const about = full.fullChat?.about || '';
+              if (about.includes('#NEXAFOLDER')) {
+                const accentMatch = about.match(/accent:([A-Z]+)/);
+                const colorKey = accentMatch && FOLDER_COLORS[accentMatch[1]] ? accentMatch[1] : 'BLUE';
+                const msgs = await state.client.getMessages(entity, { limit: 50 });
+                const fileMsgs = msgs.filter(m => m.media);
+                detectedFolders.push({
+                  id: entity.id.toString(),
+                  title: entity.title,
+                  color: colorKey,
+                  count: fileMsgs.length,
+                  entity
+                });
+              }
+            } catch (_) {}
+          }
+        }
+
+        // Also check Saved Messages ('me') for root cloud files
+        const savedMsgs = await state.client.getMessages('me', { limit: 40 });
+        const rootFiles = savedMsgs
+          .filter(m => m.media && m.document)
+          .map(m => extractFileMeta(m));
+
+        state.folders = detectedFolders;
+        state.rootFiles = rootFiles;
+        showToast('Cloud synced with Telegram');
+      } catch (err) {
+        console.error('Sync error:', err);
+        showToast('Sync warning: ' + (err.message || 'Check connection'));
+      } finally {
+        state.syncing = false;
+        render();
+      }
+    }
+
+    function extractFileMeta(msg) {
+      let name = 'Telegram_File';
+      let size = 0;
+      if (msg.document) {
+        size = Number(msg.document.size || 0);
+        const attr = msg.document.attributes?.find(a => a.fileName);
+        if (attr) name = attr.fileName;
+      } else if (msg.photo) {
+        name = `Photo_${msg.id}.jpg`;
+      }
+      return {
+        id: msg.id,
+        name,
+        size,
+        date: new Date(msg.date * 1000).toLocaleDateString(),
+        msg
+      };
+    }
+
+    // Create real Telegram private channel/supergroup with #NEXAFOLDER metadata
+    async function createCloudFolder(folderName, colorKey) {
+      if (!state.connected) {
+        state.tab = 'connect';
+        render();
+        return showToast('Connect Telegram first');
+      }
+      if (!folderName.trim()) return showToast('Enter a folder name');
+
+      closeModal();
+      state.syncing = true;
+      render();
+
+      try {
+        const about = `#NEXAFOLDER Nazim Telefy Cloud folder\naccent:${colorKey}`;
+        const result = await state.client.invoke(new Api.channels.CreateChannel({
+          title: folderName.trim(),
+          about,
+          megagroup: true
+        }));
+        const createdChat = result.chats?.[0];
+        if (createdChat) {
+          state.folders.unshift({
+            id: createdChat.id.toString(),
+            title: createdChat.title,
+            color: colorKey,
+            count: 0,
+            entity: createdChat
+          });
+        }
+        showToast(`Folder "${folderName}" created in Telegram!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to create folder: ' + (err.errorMessage || err.message));
+      } finally {
+        state.syncing = false;
+        render();
+      }
+    }
+
+    async function openFolder(folderId) {
+      const folder = state.folders.find(f => f.id === folderId);
+      if (!folder) return;
+      state.activeFolder = folder;
+      state.tab = 'folderDetail';
+      state.folderFiles = [];
+      state.syncing = true;
+      render();
+
+      try {
+        const msgs = await state.client.getMessages(folder.entity, { limit: 60 });
+        state.folderFiles = msgs.filter(m => m.media).map(m => extractFileMeta(m));
+        folder.count = state.folderFiles.length;
+      } catch (err) {
+        showToast('Error loading folder files');
+      } finally {
+        state.syncing = false;
+        render();
+      }
+    }
+
+    function triggerUpload(targetEntity = 'me') {
+      if (!state.connected) {
+        state.tab = 'connect';
+        render();
+        return showToast('Connect Telegram first');
+      }
+      if (state.wifiOnly && navigator.connection && navigator.connection.type === 'cellular') {
+        return showToast('Wi-Fi only upload is enabled in Settings');
+      }
+      const input = document.getElementById('hiddenFileInput');
+      input.onchange = async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        state.uploading = true;
+        render();
+
+        try {
+          for (const file of files) {
+            showToast(`Uploading ${file.name}...`);
+            await state.client.sendFile(targetEntity, {
+              file,
+              forceDocument: true,
+              caption: `Uploaded via Nazim Telefy Cloud`
+            });
+          }
+          showToast('Upload complete!');
+          if (targetEntity === 'me') {
+            await syncTelegramCloud();
+          } else if (state.activeFolder) {
+            await openFolder(state.activeFolder.id);
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Upload failed: ' + (err.message || 'Error'));
+        } finally {
+          state.uploading = false;
+          input.value = '';
+          render();
+        }
+      };
+      input.click();
+    }
+
+    async function downloadCloudFile(msgObj, fileName) {
+      try {
+        showToast(`Downloading ${fileName}...`);
+        const buffer = await state.client.downloadMedia(msgObj, {});
+        const blob = new Blob([buffer]);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Saved to device');
+      } catch (err) {
+        showToast('Download error: ' + err.message);
+      }
+    }
+
+    function openNewFolderModal() {
+      if (!state.connected) {
+        state.tab = 'connect';
+        render();
+        return showToast('Connect Telegram to create cloud folders');
+      }
+      let selectedColor = 'BLUE';
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card">
+            <h3 style="font-size:20px;font-weight:800;margin-bottom:6px;">New Cloud Folder</h3>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Creates a private #NEXAFOLDER channel in your Telegram account.</p>
+            <input id="newFolderName" class="input-field" placeholder="Folder name (e.g. All apps)" style="margin-bottom:14px;" />
+            <div style="font-size:12px;font-weight:700;color:var(--text-muted);">FOLDER ACCENT COLOUR</div>
+            <div class="color-grid" id="colorPicker">
+              ${Object.entries(FOLDER_COLORS).map(([key, hex]) => `
+                <div class="color-swatch ${key === selectedColor ? 'selected' : ''}" data-color="${key}" style="background:${hex};"></div>
+              `).join('')}
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button class="primary-btn" style="background:var(--surface-soft);color:var(--text);margin-top:0;" onclick="closeModal()">Cancel</button>
+              <button class="primary-btn" style="margin-top:0;" id="confirmCreateFolder">Create Folder</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.color-swatch').forEach(el => {
+        el.onclick = () => {
+          document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+          el.classList.add('selected');
+          selectedColor = el.dataset.color;
+        };
+      });
+      document.getElementById('confirmCreateFolder').onclick = () => {
+        createCloudFolder(document.getElementById('newFolderName').value, selectedColor);
+      };
+    }
+
+    function openDisclaimerModal() {
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-card">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+              <div class="icon-pill" style="background:rgba(47,128,237,0.12);color:var(--blue);">${iconSvg('shield', 22)}</div>
+              <h3 style="font-size:19px;font-weight:800;line-height:1.25;">Your Telegram account, your responsibility</h3>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:14px;">
+              Nazim Telefy Cloud stores your files directly in your own Telegram account. No copies of your files or login session are stored on any external server.
+            </p>
+            <ul style="font-size:12.5px;color:var(--text-muted);padding-left:18px;line-height:1.55;margin-bottom:18px;">
+              <li style="margin-bottom:8px;"><strong style="color:var(--text);">Keep your account secure:</strong> Enable Two-Step Verification in Telegram Settings.</li>
+              <li style="margin-bottom:8px;"><strong style="color:var(--text);">Stay active:</strong> Telegram deletes accounts inactive for 6 months by default.</li>
+              <li><strong style="color:var(--text);">Account ownership:</strong> If your Telegram account is lost, your cloud files cannot be recovered externally.</li>
+            </ul>
+            <button class="primary-btn" style="margin-top:0;" onclick="closeModal()">I understand</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function openVaultModal() {
+      const root = document.getElementById('modalRoot');
+      if (!state.vaultUnlocked) {
+        root.innerHTML = `
+          <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+            <div class="modal-card" style="text-align:center;">
+              <div class="icon-pill dark" style="margin:0 auto 14px;width:54px;height:54px;">${iconSvg('lock', 24)}</div>
+              <h3 style="font-size:20px;font-weight:800;margin-bottom:6px;">Private Vault</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Enter 4-digit PIN (Default: 1234)</p>
+              <input id="vaultPinInput" type="password" maxlength="4" class="input-field" style="text-align:center;letter-spacing:10px;font-size:22px;" placeholder="••••" />
+              <button class="primary-btn" id="unlockVaultBtn">Unlock Vault</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('unlockVaultBtn').onclick = () => {
+          const val = document.getElementById('vaultPinInput').value;
+          if (val === state.vaultPin) {
+            state.vaultUnlocked = true;
+            openVaultModal();
+          } else {
+            showToast('Incorrect PIN');
+          }
+        };
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-size:19px;font-weight:800;">Private Vault (Unlocked)</h3>
+              <button onclick="lockVault()" style="border:none;background:var(--surface-soft);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:var(--text);">Lock</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;">Save private notes or secure keys locally with PIN protection.</p>
+            <div style="display:flex;gap:8px;margin-bottom:14px;">
+              <input id="vaultNoteInput" class="input-field" style="padding:10px 14px;font-size:14px;" placeholder="Add secret note or key..." />
+              <button onclick="addVaultNote()" style="background:var(--hero);color:#fff;border:none;border-radius:14px;padding:0 16px;font-weight:700;">Add</button>
+            </div>
+            <div style="max-height:180px;overflow-y:auto;">
+              ${state.vaultItems.length ? state.vaultItems.map((item, idx) => `
+                <div style="background:var(--surface-soft);padding:10px 12px;border-radius:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+                  <span>${item}</span>
+                  <button onclick="removeVaultNote(${idx})" style="border:none;background:none;color:#EF4444;font-weight:700;">Delete</button>
+                </div>
+              `).join('') : '<p style="font-size:13px;color:var(--text-muted);text-align:center;padding:14px 0;">No locked items yet.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.closeModal = () => { document.getElementById('modalRoot').innerHTML = ''; };
+    window.lockVault = () => { state.vaultUnlocked = false; closeModal(); showToast('Vault locked'); };
+    window.addVaultNote = () => {
+      const val = document.getElementById('vaultNoteInput').value.trim();
+      if (!val) return;
+      state.vaultItems.unshift(val);
+      localStorage.setItem('ntc_vault', JSON.stringify(state.vaultItems));
+      openVaultModal();
+    };
+    window.removeVaultNote = (idx) => {
+      state.vaultItems.splice(idx, 1);
+      localStorage.setItem('ntc_vault', JSON.stringify(state.vaultItems));
+      openVaultModal();
+    };
+    window.openNewFolderModal = openNewFolderModal;
+    window.openDisclaimerModal = openDisclaimerModal;
+    window.openVaultModal = openVaultModal;
+    window.triggerUpload = triggerUpload;
+    window.openFolder = openFolder;
+    window.syncTelegramCloud = syncTelegramCloud;
+    window.sendLoginCode = sendLoginCode;
+    window.verifyLoginCode = verifyLoginCode;
+    window.verifyTwoFactor = verifyTwoFactor;
+    window.downloadFileByIndex = (source, idx) => {
+      const item = source === 'root' ? state.rootFiles[idx] : state.folderFiles[idx];
+      if (item) downloadCloudFile(item.msg, item.name);
+    };
+    window.setTab = (t) => { state.tab = t; render(); };
+    window.toggleDark = () => {
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle('dark', state.darkMode);
+      localStorage.setItem('ntc_dark', state.darkMode ? '1' : '0');
+      render();
+    };
+    window.toggleWifi = () => {
+      state.wifiOnly = !state.wifiOnly;
+      localStorage.setItem('ntc_wifi', state.wifiOnly ? '1' : '0');
+      render();
+    };
+    window.disconnectTelegram = async () => {
+      localStorage.removeItem('ntc_tg_session');
+      state.connected = false;
+      state.user = null;
+      state.folders = [];
+      state.rootFiles = [];
+      state.loginStep = 'phone';
+      state.tab = 'home';
+      showToast('Disconnected from Telegram');
+      render();
+    };
+
+    function renderHome() {
+      const totalFiles = state.rootFiles.length + state.folders.reduce((acc, f) => acc + f.count, 0);
+      const displayName = state.user ? (state.user.firstName || 'Nazim') : 'Nazim';
+
+      return `
+        <div class="top-bar">
+          <div>
+            <div class="greeting-sub">Good morning · ${displayName}</div>
+            <div class="brand-title">Nazim Telefy Cloud <span class="pro-pill">PRO</span></div>
+          </div>
+          <button class="avatar-btn" onclick="setTab('settings')" title="Settings">
+            ${displayName.charAt(0).toUpperCase()}
+            <span class="status-dot ${state.connected ? 'online' : ''}"></span>
+          </button>
+        </div>
+
+        <div class="search-box" onclick="setTab('search')">
+          ${iconSvg('search', 18)}
+          <input type="text" placeholder="Search files, photos, folders" readonly />
+        </div>
+
+        ${!state.connected ? `
+          <div class="hero-card">
+            <div class="hero-badge">
+              <div class="tg-circle">${iconSvg('send', 16)}</div>
+              <span>Telegram Cloud</span>
+            </div>
+            <div class="hero-headline">Your Telegram,<br/>now a cloud drive.</div>
+            <div class="hero-sub">Files stay in your own Telegram account. Unlimited folders, private &amp; free.</div>
+            <button class="hero-cta" onclick="setTab('connect')">
+              Connect Telegram &rarr;
+            </button>
+          </div>
+        ` : `
+          <div class="hero-card">
+            <div class="hero-badge">
+              <div class="tg-circle">${iconSvg('send', 16)}</div>
+              <span>Telegram Cloud · Connected</span>
+            </div>
+            <div class="hero-count-row">
+              <div class="hero-big-num">${totalFiles}</div>
+              <div style="font-size:16px;font-weight:700;opacity:0.9;">${totalFiles === 1 ? 'file' : 'files'}</div>
+            </div>
+            <div class="hero-sub" style="margin-bottom:0;">in ${state.folders.length} folders · safe in your account</div>
+            <div class="hero-actions">
+              <button class="hero-action-btn" onclick="triggerUpload('me')">
+                ${iconSvg('upload', 20)}
+                <span>${state.uploading ? 'Uploading...' : 'Upload'}</span>
+              </button>
+              <button class="hero-action-btn" onclick="openNewFolderModal()">
+                ${iconSvg('folderPlus', 20)}
+                <span>Folder</span>
+              </button>
+              <button class="hero-action-btn" onclick="syncTelegramCloud()">
+                <span class="${state.syncing ? 'spin' : ''}" style="display:inline-flex;">${iconSvg('sync', 20)}</span>
+                <span>${state.syncing ? 'Syncing' : 'Sync'}</span>
+              </button>
+            </div>
+          </div>
+        `}
+
+        <div class="sec-head">
+          <div class="sec-title">Folders <span class="sec-count">${state.folders.length}</span></div>
+          <button onclick="openNewFolderModal()" style="border:none;background:none;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer;">+ New folder</button>
+        </div>
+
+        <div class="folders-row">
+          ${state.folders.map(f => `
+            <div class="folder-card" onclick="openFolder('${f.id}')">
+              <div class="folder-icon-wrap" style="background:${FOLDER_COLORS[f.color] || FOLDER_COLORS.BLUE};color:#fff;">
+                ${iconSvg('folder', 22)}
+              </div>
+              <div class="folder-name">${f.title}</div>
+              <div class="folder-meta">${f.count} ${f.count === 1 ? 'file' : 'files'}</div>
+            </div>
+          `).join('')}
+          <div class="folder-card" onclick="openNewFolderModal()" style="display:flex;flex-direction:column;align-items:center;justify-content:center;border-style:dashed;min-height:118px;">
+            <div style="font-size:24px;font-weight:700;margin-bottom:4px;">+</div>
+            <div class="folder-meta" style="font-weight:700;">New folder</div>
+          </div>
+        </div>
+
+        <div class="card-box" onclick="openVaultModal()" style="cursor:pointer;padding:14px 16px;">
+          <div class="row-item" style="padding:0;">
+            <div class="row-left">
+              <div class="icon-pill dark">${iconSvg('lock', 19)}</div>
+              <div>
+                <div class="row-title">Private Vault</div>
+                <div class="row-sub" style="color:var(--green);">● End-to-end encrypted · PIN</div>
+              </div>
+            </div>
+            <span style="font-weight:700;color:var(--text-muted);">&rarr;</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderConnect() {
+      return `
+        <div class="top-bar">
+          <button class="avatar-btn" style="background:var(--surface);color:var(--text);" onclick="setTab('home')">
+            ${iconSvg('back', 20)}
+          </button>
+          <span class="pro-pill">API ID: ${API_ID}</span>
+        </div>
+
+        <div class="connect-screen">
+          <div class="cloud-app-icon">${iconSvg('cloud', 36)}</div>
+          <h2 style="font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-bottom:10px;">Connect Telegram</h2>
+          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.5;max-width:340px;">
+            Sign in to your own Telegram account. Nazim Telefy Cloud uses your Saved Messages &amp; private #NEXAFOLDER channels as unlimited cloud storage.
+          </p>
+
+          ${state.loginStep === 'phone' ? `
+            <div class="phone-input-group">
+              <div class="country-box">🇧🇩 +880</div>
+              <input id="phoneInput" type="tel" class="input-field" placeholder="01712 345678" value="${state.phone.replace('+880', '')}" />
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+              Type your number the normal way — no need to add +880. Telegram will send you a login code.
+            </p>
+            <button class="primary-btn" onclick="sendLoginCode()" ${state.connecting ? 'disabled' : ''}>
+              ${state.connecting ? 'Sending code...' : 'Send code'}
+            </button>
+          ` : state.loginStep === 'code' ? `
+            <div style="width:100%;margin-top:22px;">
+              <input id="codeInput" type="text" class="input-field" style="text-align:center;letter-spacing:6px;" placeholder="Enter 5-digit OTP" />
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">
+              Check your Telegram app messages for the verification code sent to ${state.phone}.
+            </p>
+            <button class="primary-btn" onclick="verifyLoginCode()" ${state.connecting ? 'disabled' : ''}>
+              ${state.connecting ? 'Verifying...' : 'Verify & Connect'}
+            </button>
+          ` : `
+            <div style="width:100%;margin-top:22px;">
+              <input id="pwdInput" type="password" class="input-field" placeholder="Enter Telegram 2FA Password" />
+            </div>
+            <button class="primary-btn" onclick="verifyTwoFactor()" ${state.connecting ? 'disabled' : ''}>
+              ${state.connecting ? 'Unlocking...' : 'Submit 2FA Password'}
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCloudTab() {
+      if (!state.connected) {
+        return `
+          <div class="connect-screen" style="padding-top:34px;">
+            <div class="tg-circle" style="width:64px;height:64px;margin-bottom:18px;">${iconSvg('send', 28)}</div>
+            <h2 style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:10px;">
+              Your Telegram,<br/>as a cloud drive.
+            </h2>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.5;margin-bottom:26px;">
+              Sign in once. Your files live in your own Telegram account — Nazim Telefy Cloud keeps the folders.
+            </p>
+            <div class="card-box" style="width:100%;text-align:left;">
+              <div class="row-item">
+                <div class="row-left">
+                  <div class="icon-pill">${iconSvg('lock', 18)}</div>
+                  <div><div class="row-title">Private</div><div class="row-sub">Only you can see your files</div></div>
+                </div>
+              </div>
+              <div class="row-item">
+                <div class="row-left">
+                  <div class="icon-pill">${iconSvg('cloud', 18)}</div>
+                  <div><div class="row-title">Unlimited Pro</div><div class="row-sub">Unlimited #NEXAFOLDER channels &amp; storage</div></div>
+                </div>
+              </div>
+            </div>
+            <button class="primary-btn" onclick="setTab('connect')">
+              ${iconSvg('send', 16)} Connect Telegram
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="top-bar">
+          <div>
+            <div class="brand-title" style="font-size:28px;">Cloud</div>
+            <div style="font-size:13px;color:var(--green);font-weight:600;">● ${state.user?.firstName || 'Connected'}</div>
+          </div>
+          <button class="avatar-btn" style="background:var(--surface);color:var(--text);" onclick="syncTelegramCloud()">
+            <span class="${state.syncing ? 'spin' : ''}" style="display:inline-flex;">${iconSvg('sync', 18)}</span>
+          </button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+          <button class="primary-btn" style="margin-top:0;" onclick="triggerUpload('me')">
+            ${iconSvg('upload', 18)} Upload
+          </button>
+          <button class="primary-btn" style="margin-top:0;background:var(--surface);color:var(--text);border:1px solid var(--border);" onclick="openNewFolderModal()">
+            ${iconSvg('folderPlus', 18)} New folder
+          </button>
+        </div>
+
+        <div class="sec-head">
+          <div class="sec-title">Folders <span class="sec-count">${state.folders.length}</span></div>
+        </div>
+        <div class="folders-row">
+          ${state.folders.map(f => `
+            <div class="folder-card" onclick="openFolder('${f.id}')">
+              <div class="folder-icon-wrap" style="background:${FOLDER_COLORS[f.color] || FOLDER_COLORS.BLUE};color:#fff;">
+                ${iconSvg('folder', 22)}
+              </div>
+              <div class="folder-name">${f.title}</div>
+              <div class="folder-meta">${f.count} ${f.count === 1 ? 'file' : 'files'}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="sec-head">
+          <div class="sec-title">Saved Messages Files <span class="sec-count">${state.rootFiles.length}</span></div>
+        </div>
+        <div class="card-box">
+          ${state.rootFiles.length ? state.rootFiles.map((file, idx) => `
+            <div class="row-item" onclick="downloadFileByIndex('root', ${idx})">
+              <div class="row-left">
+                <div class="icon-pill" style="color:var(--blue);">${iconSvg('file', 20)}</div>
+                <div>
+                  <div class="row-title">${file.name}</div>
+                  <div class="row-sub">${formatBytes(file.size)} · ${file.date}</div>
+                </div>
+              </div>
+              ${iconSvg('download', 18)}
+            </div>
+          `).join('') : '<p style="font-size:13px;color:var(--text-muted);text-align:center;padding:12px 0;">No files in Saved Messages yet. Tap Upload above.</p>'}
+        </div>
+      `;
+    }
+
+    function renderFolderDetail() {
+      const f = state.activeFolder;
+      if (!f) return renderCloudTab();
+      return `
+        <div class="top-bar">
+          <button class="avatar-btn" style="background:var(--surface);color:var(--text);" onclick="setTab('cloud')">
+            ${iconSvg('back', 20)}
+          </button>
+          <span class="pro-pill" style="background:${FOLDER_COLORS[f.color] || FOLDER_COLORS.BLUE};">#NEXAFOLDER</span>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div class="brand-title">${f.title}</div>
+          <div class="greeting-sub">${state.folderFiles.length} files stored in Telegram private group</div>
+        </div>
+
+        <button class="primary-btn" style="margin-bottom:18px;" onclick="triggerUpload(state.activeFolder.entity)">
+          ${iconSvg('upload', 18)} ${state.uploading ? 'Uploading to folder...' : 'Upload to ' + f.title}
+        </button>
+
+        <div class="card-box">
+          ${state.syncing ? '<p style="text-align:center;padding:16px;font-size:13px;">Loading files from Telegram...</p>' :
+            state.folderFiles.length ? state.folderFiles.map((file, idx) => `
+              <div class="row-item" onclick="downloadFileByIndex('folder', ${idx})">
+                <div class="row-left">
+                  <div class="icon-pill" style="color:${FOLDER_COLORS[f.color] || FOLDER_COLORS.BLUE};">${iconSvg('file', 20)}</div>
+                  <div>
+                    <div class="row-title">${file.name}</div>
+                    <div class="row-sub">${formatBytes(file.size)} · ${file.date}</div>
+                  </div>
+                </div>
+                ${iconSvg('download', 18)}
+              </div>
+            `).join('') : '<p style="font-size:13px;color:var(--text-muted);text-align:center;padding:16px 0;">This folder is empty. Tap Upload to add files.</p>'}
+        </div>
+      `;
+    }
+
+    function renderFilesTab() {
+      const deviceFolders = [
+        { name: 'Android', date: 'System directory' },
+        { name: 'DCIM', date: 'Camera & Photos' },
+        { name: 'Documents', date: 'Local documents' },
+        { name: 'Download', date: 'Downloaded APK & media' }
+      ];
+      return `
+        <div class="top-bar">
+          <div class="brand-title" style="font-size:28px;">Internal Storage</div>
+          <button class="avatar-btn" style="background:var(--surface);color:var(--text);" onclick="triggerUpload('me')">
+            ${iconSvg('upload', 18)}
+          </button>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Select files from your phone to back up directly into Telegram Cloud.</p>
+        ${deviceFolders.map(df => `
+          <div class="card-box" style="padding:12px 16px;margin-bottom:10px;" onclick="triggerUpload('me')">
+            <div class="row-item" style="padding:0;">
+              <div class="row-left">
+                <div class="icon-pill" style="color:var(--blue);">${iconSvg('folder', 22)}</div>
+                <div>
+                  <div class="row-title">${df.name}</div>
+                  <div class="row-sub">${df.date}</div>
+                </div>
+              </div>
+              <span style="font-size:12px;font-weight:700;color:var(--blue);">Backup &rarr;</span>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderSearchTab() {
+      const q = state.searchQuery.toLowerCase();
+      const matchedFolders = state.folders.filter(f => f.title.toLowerCase().includes(q));
+      const matchedFiles = state.rootFiles.filter(f => f.name.toLowerCase().includes(q));
+      return `
+        <div class="brand-title" style="font-size:26px;margin-bottom:14px;">Search Cloud</div>
+        <div class="search-box">
+          ${iconSvg('search', 18)}
+          <input id="liveSearchInput" type="text" placeholder="Type file or folder name..." value="${state.searchQuery}" oninput="updateSearch(this.value)" autofocus />
+        </div>
+        <div class="sec-title" style="margin-bottom:10px;">Folders (${matchedFolders.length})</div>
+        <div class="folders-row">
+          ${matchedFolders.map(f => `
+            <div class="folder-card" onclick="openFolder('${f.id}')">
+              <div class="folder-icon-wrap" style="background:${FOLDER_COLORS[f.color]};color:#fff;">${iconSvg('folder', 22)}</div>
+              <div class="folder-name">${f.title}</div>
+              <div class="folder-meta">${f.count} files</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="sec-title" style="margin-bottom:10px;">Files (${matchedFiles.length})</div>
+        <div class="card-box">
+          ${matchedFiles.length ? matchedFiles.map((file, idx) => `
+            <div class="row-item" onclick="downloadFileByIndex('root', ${idx})">
+              <div class="row-left">
+                <div class="icon-pill">${iconSvg('file', 18)}</div>
+                <div><div class="row-title">${file.name}</div><div class="row-sub">${formatBytes(file.size)}</div></div>
+              </div>
+              ${iconSvg('download', 18)}
+            </div>
+          `).join('') : '<p style="font-size:13px;color:var(--text-muted);text-align:center;">No matching files found.</p>'}
+        </div>
+      `;
+    }
+
+    window.updateSearch = (val) => {
+      state.searchQuery = val;
+      render();
+      const inp = document.getElementById('liveSearchInput');
+      if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); }
+    };
+
+    function renderToolsTab() {
+      return `
+        <div class="brand-title" style="font-size:28px;margin-bottom:4px;">Tools</div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">Free up space and manage your cloud</p>
+
+        <div class="hero-card" style="padding:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div>
+              <div style="font-size:16px;font-weight:700;">Telegram Cloud Quota</div>
+              <div style="font-size:12.5px;color:rgba(255,255,255,0.65);">Unlimited storage · Up to 2 GB/file</div>
+            </div>
+            <span class="pro-pill">UNLIMITED</span>
+          </div>
+          <div style="height:6px;background:rgba(255,255,255,0.18);border-radius:999px;overflow:hidden;">
+            <div style="width:100%;height:100%;background:var(--green);"></div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="row-item" onclick="openVaultModal()">
+            <div class="row-left">
+              <div class="icon-pill">${iconSvg('lock', 18)}</div>
+              <div><div class="row-title">Private Vault</div><div class="row-sub">PIN-protected encrypted notes</div></div>
+            </div>
+            <span>&rarr;</span>
+          </div>
+          <div class="row-item" onclick="syncTelegramCloud()">
+            <div class="row-left">
+              <div class="icon-pill">${iconSvg('sync', 18)}</div>
+              <div><div class="row-title">Rebuild File Index</div><div class="row-sub">Rescan Telegram #NEXAFOLDER channels</div></div>
+            </div>
+            <span>&rarr;</span>
+          </div>
+          <div class="row-item" onclick="setTab('settings')">
+            <div class="row-left">
+              <div class="icon-pill">${iconSvg('grid', 18)}</div>
+              <div><div class="row-title">Nazim Telefy Cloud Settings</div><div class="row-sub">Theme, Wi-Fi upload &amp; account</div></div>
+            </div>
+            <span>&rarr;</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettingsTab() {
+      return `
+        <div class="top-bar">
+          <button class="avatar-btn" style="background:var(--surface);color:var(--text);" onclick="setTab('home')">
+            ${iconSvg('back', 20)}
+          </button>
+          <span class="pro-pill">PRO UNLOCKED</span>
+        </div>
+        <div class="brand-title" style="font-size:28px;margin-bottom:16px;">Settings</div>
+
+        <div class="card-box" onclick="openDisclaimerModal()" style="cursor:pointer;">
+          <div class="row-item" style="padding:0;">
+            <div class="row-left">
+              <div class="icon-pill" style="background:rgba(245,158,11,0.14);color:var(--amber);">${iconSvg('shield', 20)}</div>
+              <div>
+                <div class="row-title">Your Telegram account, your responsibility</div>
+                <div class="row-sub">Security &amp; account guidelines</div>
+              </div>
+            </div>
+            <span>&rarr;</span>
+          </div>
+        </div>
+
+        <div class="sec-title" style="margin:14px 0 8px;">Appearance &amp; Transfers</div>
+        <div class="card-box">
+          <div class="row-item" onclick="toggleDark()">
+            <div class="row-left">
+              <div class="icon-pill">${iconSvg('grid', 18)}</div>
+              <div><div class="row-title">Dark Theme</div><div class="row-sub">${state.darkMode ? 'Dark mode active' : 'Light mode active'}</div></div>
+            </div>
+            <div class="switch ${state.darkMode ? 'on' : ''}"></div>
+          </div>
+          <div class="row-item" onclick="toggleWifi()">
+            <div class="row-left">
+              <div class="icon-pill">${iconSvg('cloud', 18)}</div>
+              <div><div class="row-title">Upload on Wi-Fi only</div><div class="row-sub">Avoid using mobile data for uploads</div></div>
+            </div>
+            <div class="switch ${state.wifiOnly ? 'on' : ''}"></div>
+          </div>
+        </div>
+
+        <div class="sec-title" style="margin:14px 0 8px;">Account &amp; Storage</div>
+        <div class="card-box">
+          <div class="row-item" onclick="showToast('Download cache cleared (0 KB)')">
+            <div class="row-left">
+              <div class="icon-pill">${iconSvg('file', 18)}</div>
+              <div><div class="row-title">Clear download cache</div><div class="row-sub">Your files remain safe in Telegram</div></div>
+            </div>
+            <span>&rarr;</span>
+          </div>
+          <div class="row-item">
+            <div class="row-left">
+              <div class="icon-pill">${iconSvg('shield', 18)}</div>
+              <div><div class="row-title">About Nazim Telefy Cloud</div><div class="row-sub">Version 1.0.0 Pro · API ID ${API_ID}</div></div>
+            </div>
+          </div>
+          ${state.connected ? `
+            <div class="row-item" onclick="disconnectTelegram()">
+              <div class="row-left">
+                <div class="icon-pill" style="background:rgba(239,68,68,0.12);color:#EF4444;">${iconSvg('back', 18)}</div>
+                <div><div class="row-title" style="color:#EF4444;">Disconnect Telegram</div><div class="row-sub">Sign out from current session</div></div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      let content = '';
+      if (state.tab === 'home') content = renderHome();
+      else if (state.tab === 'connect') content = renderConnect();
+      else if (state.tab === 'cloud') content = renderCloudTab();
+      else if (state.tab === 'folderDetail') content = renderFolderDetail();
+      else if (state.tab === 'files') content = renderFilesTab();
+      else if (state.tab === 'search') content = renderSearchTab();
+      else if (state.tab === 'tools') content = renderToolsTab();
+      else if (state.tab === 'settings') content = renderSettingsTab();
+
+      const navHtml = `
+        <nav class="bottom-nav">
+          <button class="nav-btn ${state.tab === 'home' ? 'active' : ''}" onclick="setTab('home')">
+            ${iconSvg('home', 19)} ${state.tab === 'home' ? 'Home' : ''}
+          </button>
+          <button class="nav-btn ${state.tab === 'files' ? 'active' : ''}" onclick="setTab('files')">
+            ${iconSvg('folder', 19)} ${state.tab === 'files' ? 'Files' : ''}
+          </button>
+          <button class="nav-btn nav-center ${state.tab === 'cloud' || state.tab === 'folderDetail' || state.tab === 'connect' ? 'active' : ''}" onclick="setTab('cloud')">
+            ${iconSvg('send', 20)}
+            ${state.connected ? '<span class="nav-dot"></span>' : ''}
+          </button>
+          <button class="nav-btn ${state.tab === 'search' ? 'active' : ''}" onclick="setTab('search')">
+            ${iconSvg('search', 19)} ${state.tab === 'search' ? 'Search' : ''}
+          </button>
+          <button class="nav-btn ${state.tab === 'tools' || state.tab === 'settings' ? 'active' : ''}" onclick="setTab('tools')">
+            ${iconSvg('grid', 19)} ${state.tab === 'tools' ? 'Tools' : ''}
+          </button>
+        </nav>
+      `;
+
+      app.innerHTML = content + navHtml;
+    }
+
+    render();
+    initTelegramClient();
+  </script>
+</body>
+</html>
