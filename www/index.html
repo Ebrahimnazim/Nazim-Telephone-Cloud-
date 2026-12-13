@@ -640,10 +640,38 @@
   <div id="modalRoot"></div>
   <div id="toastRoot"></div>
 
-  <!-- Telegram MTProto Browser Bundle (GramJS via jsDelivr / esm.sh) -->
+  <!-- Telegram MTProto Browser Bundle (GramJS with fallback CDN) -->
   <script type="module">
-    import { TelegramClient, Api } from 'https://esm.sh/telegram@2.26.22';
-    import { StringSession } from 'https://esm.sh/telegram@2.26.22/sessions';
+    let TelegramClient, Api, StringSession;
+    const cdnBases = [
+      'https://esm.sh/telegram@2.26.22',
+      'https://cdn.jsdelivr.net/npm/telegram@2.26.22/+esm'
+    ];
+
+    async function loadGramJs() {
+      for (const base of cdnBases) {
+        try {
+          const sessUrl = base.includes('esm.sh')
+            ? `${base}/sessions`
+            : 'https://cdn.jsdelivr.net/npm/telegram@2.26.22/sessions/+esm';
+          const [tgMod, sessMod] = await Promise.all([
+            import(base),
+            import(sessUrl)
+          ]);
+          if (tgMod?.TelegramClient && tgMod?.Api && sessMod?.StringSession) {
+            TelegramClient = tgMod.TelegramClient;
+            Api = tgMod.Api;
+            StringSession = sessMod.StringSession;
+            return true;
+          }
+        } catch (e) {
+          console.warn('CDN load failed for', base, e);
+        }
+      }
+      return false;
+    }
+
+    const gramLoaded = await loadGramJs();
 
     // Configured with your personal Telegram App API credentials
     const API_ID = 30670317;
@@ -718,14 +746,45 @@
       return icons[name] || '';
     }
 
+    async function ensureClientReady() {
+      const ready = gramLoaded || (await loadGramJs());
+      if (!ready || !TelegramClient || !StringSession || !Api) {
+        throw new Error('Could not load Telegram MTProto library. Please check internet connection.');
+      }
+      if (!state.client) {
+        const savedSession = localStorage.getItem('ntc_tg_session') || '';
+        const session = new StringSession(savedSession);
+        state.client = new TelegramClient(session, API_ID, API_HASH, {
+          connectionRetries: 5,
+          useWSS: true
+        });
+      }
+      if (!state.client.connected) {
+        await state.client.connect();
+      }
+      return state.client;
+    }
+
     async function initTelegramClient() {
       const savedSession = localStorage.getItem('ntc_tg_session') || '';
-      const session = new StringSession(savedSession);
-      const client = new TelegramClient(session, API_ID, API_HASH, {
-        connectionRetries: 5,
-        useWSS: true
-      });
-      state.client = client;
+      if (!savedSession) return;
+      try {
+        state.connecting = true;
+        render();
+        const client = await ensureClientReady();
+        const me = await client.getMe();
+        if (me) {
+          state.user = me;
+          state.connected = true;
+          await syncTelegramCloud();
+        }
+      } catch (err) {
+        console.error('Session restore failed:', err);
+        localStorage.removeItem('ntc_tg_session');
+      } finally {
+        state.connecting = false;
+        render();
+      }
 
       if (savedSession) {
         try {
@@ -757,8 +816,8 @@
       render();
 
       try {
-        if (!state.client.connected) await state.client.connect();
-        const res = await state.client.sendCode({ apiId: API_ID, apiHash: API_HASH }, fullPhone);
+        const client = await ensureClientReady();
+        const res = await client.sendCode({ apiId: API_ID, apiHash: API_HASH }, fullPhone);
         state.phoneCodeHash = res.phoneCodeHash;
         state.loginStep = 'code';
         showToast('Login code sent to Telegram');
@@ -778,7 +837,8 @@
       render();
 
       try {
-        await state.client.invoke(new Api.auth.SignIn({
+        const client = await ensureClientReady();
+        await client.invoke(new Api.auth.SignIn({
           phoneNumber: state.phone,
           phoneCodeHash: state.phoneCodeHash,
           phoneCode: code
@@ -804,7 +864,8 @@
       render();
 
       try {
-        await state.client.signInWithPassword({ apiId: API_ID, apiHash: API_HASH }, {
+        const client = await ensureClientReady();
+        await client.signInWithPassword({ apiId: API_ID, apiHash: API_HASH }, {
           password: async () => pwd,
           onError: (e) => { throw e; }
         });
